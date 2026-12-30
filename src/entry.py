@@ -294,8 +294,8 @@ class Default(WorkerEntrypoint):
             print(f"Webhook error: {type(exc).__name__}: {exc}")
             return Response("Bad request", status=400)
 
-    async def queue(self, batch):
-        for message in batch.messages:
+   async def queue(self, batch, *args):        
+    for message in batch.messages:
             try:
                 done = await check_analysis(self.env, json.loads(message.body))
             except Exception as exc:
