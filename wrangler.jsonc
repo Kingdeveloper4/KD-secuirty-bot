@@ -1,10 +1,14 @@
 {
   "$schema": "https://unpkg.com/wrangler@latest/config-schema.json",
-  "name": "kd-security-bot",
+  "name": "kd-secuirty-bot",
   "main": "src/entry.py",
   "compatibility_date": "2026-12-29",
   "compatibility_flags": ["python_workers"],
   "observability": {
     "enabled": true
+  },
+  "queues": {
+    "producers": [{ "binding": "SCAN_QUEUE", "queue": "kd-scan-results" }],
+    "consumers": [{ "queue": "kd-scan-results", "max_batch_size": 1, "max_retries": 20 }]
   }
 }
